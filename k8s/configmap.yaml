@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  # Application configuration
+  log_level: "info"
+  max_connections: "100"

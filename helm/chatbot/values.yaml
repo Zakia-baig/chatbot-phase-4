@@ -1,0 +1,74 @@
+# Default values for chatbot
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+global:
+  imageRegistry: ""
+  imagePullSecrets: []
+  storageClass: ""
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+backend:
+  replicaCount: 1
+  image:
+    repository: chatbot-backend
+    pullPolicy: Never
+    tag: "latest"
+  service:
+    type: ClusterIP
+    port: 8000
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi
+  env:
+    frontendOrigin: "http://frontend-service:3000"
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: chatbot-frontend
+    pullPolicy: Never
+    tag: "latest"
+  service:
+    type: ClusterIP
+    port: 3000
+  resources:
+    limits:
+      cpu: 300m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+  env:
+    backendUrl: "http://backend-service:8000"
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+  hosts:
+    - host: chatbot.local
+      paths:
+        - path: /
+          pathType: Prefix
+        - path: /api
+          pathType: Prefix
+  tls: []
+
+config:
+  logLevel: "info"
+  maxConnections: 100
+
+# Database and API key configuration
+# NOTE: In production, use proper secret management (HashiCorp Vault, AWS Secrets Manager, etc.)
+secrets:
+  databaseUrl: ""
+  googleApiKey: ""

@@ -1,0 +1,12 @@
+Remove-Item : Cannot remove item E:\hackha-2\chatbot-phase-4\frontend\.next\trace: Access to the path is denied.
+At line:1 char:1
++ Remove-Item -Recurse -Force .next ; npm run build
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (trace:FileInfo) [Remove-Item], ArgumentException
+    + FullyQualifiedErrorId : RemoveFileSystemItemArgumentError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : Cannot remove item E:\hackha-2\chatbot-phase-4\frontend\.next: The directory is not empty.
+At line:1 char:1
++ Remove-Item -Recurse -Force .next ; npm run build
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (E:\hackha-2\cha...\frontend\.next:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
